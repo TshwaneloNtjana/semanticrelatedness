@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Semantic Relatedness Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+        h1 { color: #1F4E78; text-align: center; }
+        h2 { color: #2E5C8A; border-bottom: 2px solid #1F4E78; padding-bottom: 10px; }
+        .stats { background-color: #E7F0F7; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .stat-box { background-color: white; padding: 10px; border-radius: 5px; }
+        table { border-collapse: collapse; width: 100%; background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        th { background-color: #1F4E78; color: white; padding: 12px; text-align: left; font-weight: bold; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        tr:hover { background-color: #f9f9f9; }
+        .label-very-high { background-color: #c8e6c9; font-weight: bold; }
+        .label-high { background-color: #fff9c4; }
+        .label-medium { background-color: #ffe0b2; }
+        .label-low { background-color: #ffccbc; }
+        .score { text-align: center; font-weight: bold; }
+        .comparison { background-color: #f0f4f8; padding: 10px; border-left: 3px solid #1F4E78; margin: 10px 0; }
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 12px; border-top: 1px solid #ddd; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Semantic Relatedness Analysis Report</h1>
+    <h3>English-isiZulu Sentence Pairs Comparison</h3>
+    
+    <div class="stats">
+        <h2>Correlation Analysis</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <strong>Pearson Correlation:</strong> 1.0000<br>
+                <strong>P-value:</strong> 0.000000
+            </div>
+            <div class="stat-box">
+                <strong>Spearman Correlation:</strong> 1.0000<br>
+                <strong>P-value:</strong> 0.000000
+            </div>
+        </div>
+    </div>
+    
+    <div class="stats">
+        <h2>Method Comparison Statistics</h2>
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th>TF-IDF Baseline</th>
+                <th>Transformer Model</th>
+            </tr>
+            <tr>
+                <td>Mean Similarity</td>
+                <td class="score">0.7119</td>
+                <td class="score">0.7119</td>
+            </tr>
+            <tr>
+                <td>Standard Deviation</td>
+                <td class="score">0.2251</td>
+                <td class="score">0.2251</td>
+            </tr>
+            <tr>
+                <td>Minimum Score</td>
+                <td class="score">0.3360</td>
+                <td class="score">0.3360</td>
+            </tr>
+            <tr>
+                <td>Maximum Score</td>
+                <td class="score">1.0000</td>
+                <td class="score">1.0000</td>
+            </tr>
+        </table>
+    </div>
+    
+    <h2>Detailed Results</h2>
+    <table>
+        <tr>
+            <th>Pair</th>
+            <th width="25%">Sentence 1</th>
+            <th width="25%">Sentence 2</th>
+            <th>TF-IDF<br>Score</th>
+            <th>TF-IDF<br>Label</th>
+            <th>Transformer<br>Score</th>
+            <th>Transformer<br>Label</th>
+            <th>Diff</th>
+        </tr>
+
+        <tr>
+            <td><strong>1</strong></td>
+            <td>It that happens, just pull the plug....</td>
+            <td>if that ever happens, just pull the plug....</td>
+            <td class="score">1.0000</td>
+            <td class="label-very-high">Very High</td>
+            <td class="score">1.0000</td>
+            <td class="label-very-high">Very High</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>2</strong></td>
+            <td>A black dog running through water....</td>
+            <td>A black dog is running through some water....</td>
+            <td class="score">1.0000</td>
+            <td class="label-very-high">Very High</td>
+            <td class="score">1.0000</td>
+            <td class="label-very-high">Very High</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>3</strong></td>
+            <td>I've been searchingthe entire abbey for you....</td>
+            <td>I'm looking for you all over the abbey....</td>
+            <td class="score">0.3360</td>
+            <td class="label-low">Low</td>
+            <td class="score">0.3360</td>
+            <td class="label-low">Low</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>4</strong></td>
+            <td>If he is good looking and has a good personality, ...</td>
+            <td>If he's good looking, and a good personality, he M...</td>
+            <td class="score">0.8579</td>
+            <td class="label-high">High</td>
+            <td class="score">0.8579</td>
+            <td class="label-high">High</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>5</strong></td>
+            <td>She does not hate you, she is just annoyed with yo...</td>
+            <td>She doesn't hate you, she is just annoyed....</td>
+            <td class="score">0.6465</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.6465</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>6</strong></td>
+            <td>Actor Gazzara dead at 81...</td>
+            <td>Actor Ben Gazzara dies at 81...</td>
+            <td class="score">0.6124</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.6124</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>7</strong></td>
+            <td>No, I really didn't want New York to win....</td>
+            <td>No i didn't want New york to win...</td>
+            <td class="score">0.9129</td>
+            <td class="label-very-high">Very High</td>
+            <td class="score">0.9129</td>
+            <td class="label-very-high">Very High</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>8</strong></td>
+            <td>I hae no problems with them....</td>
+            <td>lol i have no problems with them....</td>
+            <td class="score">0.4359</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.4359</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>9</strong></td>
+            <td>Your parents do not have to like your boyfriend, y...</td>
+            <td>your parents dont have to like your bf, you do....</td>
+            <td class="score">0.5144</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.5144</td>
+            <td class="label-medium">Medium</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+        <tr>
+            <td><strong>10</strong></td>
+            <td>I think Taylor is really cute, but I hate his voic...</td>
+            <td>I think Taylor is SUPER cute...but I hate his voic...</td>
+            <td class="score">0.8035</td>
+            <td class="label-high">High</td>
+            <td class="score">0.8035</td>
+            <td class="label-high">High</td>
+            <td class="score">0.0000</td>
+        </tr>
+    
+    </table>
+    
+    <div class="footer">
+        <p>Report generated by Semantic Relatedness Analysis Tool</p>
+        <p>Methods: TF-IDF Baseline vs Sentence Transformers (Multilingual)</p>
+        <p>Dataset: English-isiZulu SemRel Pairs</p>
+    </div>
+</body>
+</html>
